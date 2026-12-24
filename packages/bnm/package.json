@@ -1,6 +1,6 @@
 {
   "name": "@deniscuciuc/bnm",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unofficial client for the National Bank of Moldova official exchange rates",
   "keywords": [
     "bnm",
