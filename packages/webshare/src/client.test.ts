@@ -123,6 +123,27 @@ describe('createWebshareClient', () => {
     expect(result._unsafeUnwrap()[0]).not.toHaveProperty('monthlyPrice')
   })
 
+  it('rejects a malformed page before following its next link', async () => {
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(
+      jsonResponse({
+        count: 1,
+        next: 'https://proxy.webshare.io/api/v2/subscription/plan/?page=2',
+        previous: null,
+        results: [null],
+      }),
+    )
+    const client = createWebshareClient({ apiKey: 'secret', fetchImpl })
+
+    const result = await client.listPlans()
+
+    expect(result._unsafeUnwrapErr()).toMatchObject({
+      code: 'invalid_response',
+      endpoint: 'plans',
+      retryable: false,
+    })
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
+  })
+
   it('rejects pagination that escapes the documented endpoint origin and path', async () => {
     const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(
       jsonResponse({

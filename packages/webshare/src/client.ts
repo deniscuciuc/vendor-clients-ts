@@ -1,5 +1,5 @@
 import { err, ok, type Result } from 'neverthrow'
-import type { z } from 'zod'
+import type { z } from 'zod/v3'
 import { WEBSHARE_BACKBONE_HOST, webshareEndpoints } from './endpoints.js'
 import {
   websharePlansPageSchema,
@@ -219,13 +219,13 @@ export const createWebshareClient = (options: WebshareClientOptions) => {
     return err({ code: 'provider_unavailable', endpoint, retryable: true })
   }
 
-  const readPages = async <T extends z.ZodTypeAny>(input: {
+  const readPages = async <Item>(input: {
     readonly endpoint: WebshareEndpoint
     readonly first: URL
-    readonly schema: T
+    readonly schema: z.ZodType<{ results: Item[]; next: string | null }>
     readonly maximumResults?: number | undefined
-  }): Promise<Result<readonly z.infer<T>['results'][number][], WebshareClientError>> => {
-    const values: z.infer<T>['results'][number][] = []
+  }): Promise<Result<readonly Item[], WebshareClientError>> => {
+    const values: Item[] = []
     let next: URL | null = input.first
     for (let page = 1; page <= 100 && next !== null; page++) {
       const response = await requestJson(input.endpoint, next, input.schema)

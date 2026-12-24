@@ -34,13 +34,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2
         with:
-          version: pnpm changeset version
-          title: 'chore: version packages'
-          commit: 'chore: version packages'
+          version-script: pnpm changeset version
+          pr-title: 'chore: version packages'
+          commit-message: 'chore: version packages'
         env:
-          # Needed by the action, and again by @changesets/changelog-github,
-          # which calls the API while versioning to turn each commit into a
-          # link to its pull request and author.
+          # @changesets/changelog-github uses this to link each commit to its PR and author.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
