@@ -1,6 +1,6 @@
 {
   "name": "@deniscuciuc/webshare",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unofficial client for the Webshare proxy API: subscription, plans, proxies and capacity",
   "keywords": [
     "webshare",

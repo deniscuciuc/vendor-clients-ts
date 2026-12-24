@@ -1,6 +1,6 @@
 {
   "name": "@deniscuciuc/maib",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unofficial client for the maib e-commerce card acquiring API (Moldova Agroindbank)",
   "keywords": [
     "maib",
