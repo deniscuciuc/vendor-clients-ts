@@ -72,12 +72,14 @@ jobs:
       - name: Check the tarballs are what we think they are
         run: |
           cd "$RUNNER_TEMP/tarballs"
-          ls -1 *.tgz
-          test "$(ls -1 *.tgz | wc -l)" -eq 4
-          for f in *.tgz; do
+          shopt -s nullglob
+          tarballs=(./*.tgz)
+          test "${#tarballs[@]}" -eq 4
+          for f in "${tarballs[@]}"; do
+            entries=$(tar -tzf "$f")
             # dist/ must be there and src/ must not: the sources do not ship,
             # which is also why the published tsconfig turns source maps off.
-            tar -tzf "$f" | grep -q 'package/dist/index.js' || { echo "::error::$f has no dist/index.js"; exit 1; }
-            tar -tzf "$f" | grep -q 'package/LICENSE'       || { echo "::error::$f has no LICENSE"; exit 1; }
-            if tar -tzf "$f" | grep -q 'package/src/'; then echo "::error::$f ships src/"; exit 1; fi
+            grep -Fxq 'package/dist/index.js' <<< "$entries" || { echo "::error::$f has no dist/index.js"; exit 1; }
+            grep -Fxq 'package/LICENSE' <<< "$entries"       || { echo "::error::$f has no LICENSE"; exit 1; }
+            if grep -q '^package/src/' <<< "$entries"; then echo "::error::$f ships src/"; exit 1; fi
           done

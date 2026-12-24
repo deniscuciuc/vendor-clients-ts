@@ -1,4 +1,5 @@
-import { z } from 'zod'
+// These schemas are public. Keep their Zod 3 types and parsing behavior on Zod 4.
+import { z } from 'zod/v3'
 
 const isoDateTime = z.string().datetime({ offset: true })
 

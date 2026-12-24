@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from 'zod/v3'
 import { websharePlanSchema, webshareSubscriptionSchema } from './schemas.js'
 
 export const webshareCapacityPlanSchema = websharePlanSchema.extend({
